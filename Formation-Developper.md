@@ -4,7 +4,7 @@
 * Fork the repo in your github account
 * Clone the project `git clone --recursive git@github.com:lcrespin/core-geonetwork.git`
 * Build `mvn clean install -DskipTests`
-* Launch `cd web mvn jetty:run -Denv-dev
+* Launch `cd web mvn jetty:run -Penv-dev
 
 * git branch
 * Create our own branc on top of 3.2.x
@@ -48,7 +48,20 @@ Ce process nécessite un redémarrage de jetty.
 Angular
 Idem pour angular, sauf avec angular.module('gn_search', ['dependency'])
 
-Globalement, il y a une raltion très forte entre les goog. et les modules angular.
+Globalement, il y a une relation très forte entre les goog. et les modules angular.
+
+### Add external libary
+-debug 
+base-layout-cssjs-loader.xsl
+
+-prod
+https://github.com/geonetwork/core-geonetwork/blob/develop/web-ui/src/main/resources/WEB-INF/classes/web-ui-wro-sources.xml
+
+## Ajout branche sandre
+- Copier le répertoire sandre
+- git add web-ui/src/main/resources/catalog/views/sandre
+- git commit -m "message"
+- git push origin oieau
 
 ## Pre requis
 
