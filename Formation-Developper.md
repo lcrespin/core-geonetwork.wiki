@@ -68,3 +68,29 @@ https://github.com/geonetwork/core-geonetwork/blob/develop/web-ui/src/main/resou
 * `sudo apt-get install maven git`
 * Install java 1.8
 
+```js
+  module.directive('gnMyContexts', ['$http', 'gnOwsContextService', 'gnSearchSettings',
+    function($http, gnOwsContextService, gnSearchSettings) {
+      return {
+        restrict: 'E',
+        replace: true,
+        templateUrl: '../../catalog/views/default/directives/' +
+        'partials/mycontext.html',
+        link: function linkFn(scope, element, attrs) {
+          var path = '../../catalog/views/default/data/context/';
+          $http.get(path + 'contexts.json').then(function(response){
+            scope.contexts = response.data;
+          });
+
+          scope.loadContext = function(name) {
+            $http.get(path + name+'.xml').then(function(response) {
+              gnOwsContextService.loadContext(response.data, gnSearchSettings.viewerMap);
+
+            })
+          };
+        }
+      };
+    }
+  ]);
+
+```
